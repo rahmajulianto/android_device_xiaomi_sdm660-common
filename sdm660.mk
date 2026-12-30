@@ -230,7 +230,6 @@ PRODUCT_PACKAGES += \
 # FM
 ifeq ($(BOARD_HAVE_QCOM_FM),true)
 PRODUCT_PACKAGES += \
-    FM2 \
     libqcomfm_jni \
     qcom.fmradio \
     qcom.fmradio.xml
@@ -268,9 +267,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/gps/etc/sap.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sap.conf \
     $(LOCAL_PATH)/gps/etc/xtwifi.conf:$(TARGET_COPY_OUT_VENDOR)/etc/xtwifi.conf
 
-# Healthd
+# Healthd & Offline Charger
 PRODUCT_PACKAGES += \
-    android.hardware.health@2.0-service
+    android.hardware.health@2.0-service \
+    charger_res_images
 
 # HIDL
 PRODUCT_PACKAGES += \
@@ -482,3 +482,8 @@ PRODUCT_BOOT_JARS += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/sdm660-common/sdm660-common-vendor.mk)
+
+# Offline Charger runtime properties
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.charger.disable_init_blank=true \
+    ro.charger.enable_suspend=true
