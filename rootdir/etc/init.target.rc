@@ -58,6 +58,12 @@ on post-fs
     wait_for_prop vendor.sys.listeners.registered true
     write /dev/ipa 1
 
+on late-fs
+    # Ensure Keymaster 4.0 completes HMAC key agreement on unencrypted /data
+    # before Gatekeeper, Keystore, and Fingerprint HAL start.
+    wait_for_prop hwservicemanager.ready true
+    exec_start wait_for_keymaster
+
 on init
     write /sys/module/qpnp_rtc/parameters/poweron_alarm 1
 

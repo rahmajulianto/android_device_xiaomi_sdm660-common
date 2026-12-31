@@ -1,0 +1,2 @@
+# Android 17 -> Android 10 Native Blur Backport capability flag
+ro.surface_flinger.supports_background_blur    u:object_r:exported_default_prop:s0
