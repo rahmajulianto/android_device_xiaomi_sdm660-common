@@ -2534,7 +2534,7 @@ case "$target" in
             echo 1 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/use_migration_notif
             echo "10000 1401600:20000" > /sys/devices/system/cpu/cpu0/cpufreq/interactive/above_hispeed_delay
             echo 75 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load
-            echo 20000 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/timer_rate
+            echo 10000 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/timer_rate
             echo 1401600 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/hispeed_freq
             echo 1 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/io_is_busy
             echo "70 1401600:80 1747200:90" > /sys/devices/system/cpu/cpu0/cpufreq/interactive/target_loads
@@ -2551,7 +2551,7 @@ case "$target" in
             echo 1 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/use_migration_notif
             echo "10000 1747200:20000" > /sys/devices/system/cpu/cpu4/cpufreq/interactive/above_hispeed_delay
             echo 75 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/go_hispeed_load
-            echo 20000 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/timer_rate
+            echo 10000 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/timer_rate
             echo 1747200 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/hispeed_freq
             echo 1 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/io_is_busy
             echo "70 1747200:80 2150400:90" > /sys/devices/system/cpu/cpu4/cpufreq/interactive/target_loads
@@ -5616,59 +5616,3 @@ misc_link=$(ls -l /dev/block/bootdevice/by-name/misc)
 real_path=${misc_link##*>}
 setprop persist.vendor.mmi.misc_dev_path $real_path
 
-# ROM_STEALTH_LAVENDER_SOT_TUNING (runs in qti_init_shell with sanctioned vendor sysfs SELinux rights)
-perf_mode=`getprop persist.sys.rom_stealth.perf_mode`
-if [ "$perf_mode" = "garap" ]; then
-    echo interactive > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
-    echo 902400 > /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
-    echo 60 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load
-    echo 1536000 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/hispeed_freq
-    echo "10000 1536000:15000" > /sys/devices/system/cpu/cpu0/cpufreq/interactive/above_hispeed_delay
-    echo "60 1401600:70 1747200:80" > /sys/devices/system/cpu/cpu0/cpufreq/interactive/target_loads
-    echo 60000 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/min_sample_time
-    echo 1 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/io_is_busy
-    echo interactive > /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor
-    echo 1401600 > /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
-    echo 60 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/go_hispeed_load
-    echo 1958400 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/hispeed_freq
-    echo "10000 1958400:15000" > /sys/devices/system/cpu/cpu4/cpufreq/interactive/above_hispeed_delay
-    echo "60 1747200:70 2150400:80" > /sys/devices/system/cpu/cpu4/cpufreq/interactive/target_loads
-    echo 60000 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/min_sample_time
-    echo 1 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/io_is_busy
-    echo "0:1536000 4:1958400" > /sys/module/cpu_boost/parameters/input_boost_freq
-    echo 140 > /sys/module/cpu_boost/parameters/input_boost_ms
-    echo 1 > /sys/module/cpu_boost/parameters/sched_boost_on_input
-    echo msm-adreno-tz > /sys/class/kgsl/kgsl-3d0/devfreq/governor
-    echo 3 > /sys/class/kgsl/kgsl-3d0/default_pwrlevel
-    echo 1 > /sys/class/kgsl/kgsl-3d0/throttling
-    echo 256 > /sys/block/mmcblk0/queue/read_ahead_kb
-    echo 40 > /proc/sys/vm/swappiness
-    echo 60 > /proc/sys/vm/vfs_cache_pressure
-else
-    # Default: Balance Performance (smooth 60fps UI + long SOT battery on SDM660/Adreno 512)
-    echo interactive > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
-    echo 633600 > /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
-    echo 82 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load
-    echo 1113600 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/hispeed_freq
-    echo "19000 1401600:39000" > /sys/devices/system/cpu/cpu0/cpufreq/interactive/above_hispeed_delay
-    echo "78 902400:75 1113600:82 1401600:88 1747200:95" > /sys/devices/system/cpu/cpu0/cpufreq/interactive/target_loads
-    echo 39000 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/min_sample_time
-    echo 1 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/io_is_busy
-    echo interactive > /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor
-    echo 1113600 > /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
-    echo 85 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/go_hispeed_load
-    echo 1401600 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/hispeed_freq
-    echo "20000 1747200:40000" > /sys/devices/system/cpu/cpu4/cpufreq/interactive/above_hispeed_delay
-    echo "80 1401600:85 1747200:90 1958400:95" > /sys/devices/system/cpu/cpu4/cpufreq/interactive/target_loads
-    echo 39000 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/min_sample_time
-    echo 1 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/io_is_busy
-    echo "0:1113600 4:1401600" > /sys/module/cpu_boost/parameters/input_boost_freq
-    echo 60 > /sys/module/cpu_boost/parameters/input_boost_ms
-    echo 1 > /sys/module/cpu_boost/parameters/sched_boost_on_input
-    echo msm-adreno-tz > /sys/class/kgsl/kgsl-3d0/devfreq/governor
-    echo 5 > /sys/class/kgsl/kgsl-3d0/default_pwrlevel
-    echo 1 > /sys/class/kgsl/kgsl-3d0/throttling
-    echo 128 > /sys/block/mmcblk0/queue/read_ahead_kb
-    echo 45 > /proc/sys/vm/swappiness
-    echo 80 > /proc/sys/vm/vfs_cache_pressure
-fi
