@@ -2528,44 +2528,44 @@ case "$target" in
 
             # online CPU0
             echo 1 > /sys/devices/system/cpu/cpu0/online
-            # configure governor settings for little cluster (responsive UI tuning)
+            # configure governor settings for little cluster (cool idle, snappy touch boost)
             echo "interactive" > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
             echo 1 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/use_sched_load
             echo 1 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/use_migration_notif
-            echo "10000 1401600:20000" > /sys/devices/system/cpu/cpu0/cpufreq/interactive/above_hispeed_delay
-            echo 75 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load
-            echo 10000 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/timer_rate
-            echo 1401600 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/hispeed_freq
-            echo 1 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/io_is_busy
-            echo "70 1401600:80 1747200:90" > /sys/devices/system/cpu/cpu0/cpufreq/interactive/target_loads
-            echo 39000 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/min_sample_time
+            echo "19000 1401600:39000" > /sys/devices/system/cpu/cpu0/cpufreq/interactive/above_hispeed_delay
+            echo 85 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load
+            echo 20000 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/timer_rate
+            echo 1113600 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/hispeed_freq
+            echo 0 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/io_is_busy
+            echo "80 1113600:85 1401600:90 1747200:95" > /sys/devices/system/cpu/cpu0/cpufreq/interactive/target_loads
+            echo 18000 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/min_sample_time
             echo 0 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/max_freq_hysteresis
             echo 633600 > /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
             echo 1 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/ignore_hispeed_on_notif
             echo 1 > /sys/devices/system/cpu/cpu0/cpufreq/interactive/fast_ramp_down
             # online CPU4
             echo 1 > /sys/devices/system/cpu/cpu4/online
-            # configure governor settings for big cluster (responsive UI tuning)
+            # configure governor settings for big cluster (cool idle, zero 59ms max-freq stickiness)
             echo "interactive" > /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor
             echo 1 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/use_sched_load
             echo 1 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/use_migration_notif
-            echo "10000 1747200:20000" > /sys/devices/system/cpu/cpu4/cpufreq/interactive/above_hispeed_delay
-            echo 75 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/go_hispeed_load
-            echo 10000 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/timer_rate
-            echo 1747200 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/hispeed_freq
-            echo 1 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/io_is_busy
-            echo "70 1747200:80 2150400:90" > /sys/devices/system/cpu/cpu4/cpufreq/interactive/target_loads
-            echo 39000 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/min_sample_time
-            echo 59000 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/max_freq_hysteresis
+            echo "19000 1747200:39000" > /sys/devices/system/cpu/cpu4/cpufreq/interactive/above_hispeed_delay
+            echo 90 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/go_hispeed_load
+            echo 20000 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/timer_rate
+            echo 1401600 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/hispeed_freq
+            echo 0 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/io_is_busy
+            echo "85 1401600:90 1747200:95" > /sys/devices/system/cpu/cpu4/cpufreq/interactive/target_loads
+            echo 18000 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/min_sample_time
+            echo 0 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/max_freq_hysteresis
             echo 1113600 > /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
             echo 1 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/ignore_hispeed_on_notif
             echo 1 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/fast_ramp_down
-            # enable touch input boost & top-app schedtune boost for smooth 60fps UI
-            echo "0:1401600 4:1401600" > /sys/module/cpu_boost/parameters/input_boost_freq
-            echo 100 > /sys/module/cpu_boost/parameters/input_boost_ms
-            echo 1 > /sys/module/cpu_boost/parameters/sched_boost_on_input
-            echo 10 > /dev/stune/top-app/schedtune.boost
-            echo 5 > /dev/stune/foreground/schedtune.boost
+            # enable light touch input boost without permanent idle schedtune heat
+            echo "0:1113600 4:0" > /sys/module/cpu_boost/parameters/input_boost_freq
+            echo 60 > /sys/module/cpu_boost/parameters/input_boost_ms
+            echo 0 > /sys/module/cpu_boost/parameters/sched_boost_on_input
+            echo 0 > /dev/stune/top-app/schedtune.boost
+            echo 0 > /dev/stune/foreground/schedtune.boost
 
             # bring all cores online
             echo 1 > /sys/devices/system/cpu/cpu0/online
