@@ -343,14 +343,18 @@ function configure_zram_parameters() {
     # For >=2GB Non-Go devices, size = 50% of RAM size. Limit the size to 4GB.
     # And enable lz4 zram compression for Go targets.
 
-    RamSizeGB=`echo "($MemTotal / 1048576 ) + 1" | bc`
-    zRamSizeBytes=`echo "$RamSizeGB * 1024 * 1024 * 1024 / 2" | bc`
-    if [ $zRamSizeBytes -gt 4294967296 ]; then
+    MemTotalClean=$(echo "$MemTotal" | tr -dc '0-9')
+    if [ -z "$MemTotalClean" ]; then
+        MemTotalClean=3800000
+    fi
+    RamSizeGB=$(( (MemTotalClean / 1048576) + 1 ))
+    zRamSizeBytes=$(( RamSizeGB * 536870912 ))
+    if [ "$zRamSizeBytes" -gt 4294967296 ]; then
         zRamSizeBytes=4294967296
     fi
 
-    if [ "$low_ram" == "true" ]; then
-        echo lz4 > /sys/block/zram0/comp_algorithm
+    if [ -f /sys/block/zram0/comp_algorithm ]; then
+        echo lz4 > /sys/block/zram0/comp_algorithm 2>/dev/null || true
     fi
 
     if [ -f /sys/block/zram0/disksize ]; then

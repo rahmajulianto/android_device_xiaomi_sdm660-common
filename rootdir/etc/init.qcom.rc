@@ -1129,10 +1129,10 @@ on property:persist.sys.rom_stealth.perf_mode=balance
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/io_is_busy 0
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/ignore_hispeed_on_notif 1
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/fast_ramp_down 1
-    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1113600 4:0"
-    write /sys/module/cpu_boost/parameters/input_boost_ms 60
+    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1113600 4:1401600"
+    write /sys/module/cpu_boost/parameters/input_boost_ms 70
     write /sys/module/cpu_boost/parameters/sched_boost_on_input 0
-    write /dev/stune/top-app/schedtune.boost 0
+    write /dev/stune/top-app/schedtune.boost 5
     write /dev/stune/top-app/schedtune.prefer_idle 1
     write /dev/stune/foreground/schedtune.boost 0
     write /dev/stune/foreground/schedtune.prefer_idle 0
@@ -1142,8 +1142,11 @@ on property:persist.sys.rom_stealth.perf_mode=balance
     write /sys/block/mmcblk0/queue/scheduler cfq
     write /sys/block/mmcblk0/queue/read_ahead_kb 128
     write /sys/block/mmcblk0/bdi/read_ahead_kb 128
-    write /proc/sys/vm/swappiness 45
-    write /proc/sys/vm/vfs_cache_pressure 80
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/vfs_cache_pressure 60
+    write /proc/sys/vm/dirty_ratio 20
+    write /proc/sys/vm/dirty_background_ratio 5
 
 on property:vendor.post_boot.parsed=1 && property:persist.sys.rom_stealth.perf_mode=balance
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
@@ -1170,10 +1173,10 @@ on property:vendor.post_boot.parsed=1 && property:persist.sys.rom_stealth.perf_m
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/io_is_busy 0
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/ignore_hispeed_on_notif 1
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/fast_ramp_down 1
-    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1113600 4:0"
-    write /sys/module/cpu_boost/parameters/input_boost_ms 60
+    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1113600 4:1401600"
+    write /sys/module/cpu_boost/parameters/input_boost_ms 70
     write /sys/module/cpu_boost/parameters/sched_boost_on_input 0
-    write /dev/stune/top-app/schedtune.boost 0
+    write /dev/stune/top-app/schedtune.boost 5
     write /dev/stune/top-app/schedtune.prefer_idle 1
     write /dev/stune/foreground/schedtune.boost 0
     write /dev/stune/foreground/schedtune.prefer_idle 0
@@ -1183,15 +1186,18 @@ on property:vendor.post_boot.parsed=1 && property:persist.sys.rom_stealth.perf_m
     write /sys/block/mmcblk0/queue/scheduler cfq
     write /sys/block/mmcblk0/queue/read_ahead_kb 128
     write /sys/block/mmcblk0/bdi/read_ahead_kb 128
-    write /proc/sys/vm/swappiness 45
-    write /proc/sys/vm/vfs_cache_pressure 80
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/vfs_cache_pressure 60
+    write /proc/sys/vm/dirty_ratio 20
+    write /proc/sys/vm/dirty_background_ratio 5
 
 # Mode 2: Mode Garap (responsive 60fps UI via input boost, cool idle without locking min clocks)
 on property:persist.sys.rom_stealth.perf_mode=garap
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 633600
     write /sys/devices/system/cpu/cpu0/cpufreq/interactive/timer_rate 15000
-    write /sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load 80
+    write /sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load 75
     write /sys/devices/system/cpu/cpu0/cpufreq/interactive/hispeed_freq 1401600
     write /sys/devices/system/cpu/cpu0/cpufreq/interactive/above_hispeed_delay "15000 1536000:25000"
     write /sys/devices/system/cpu/cpu0/cpufreq/interactive/target_loads "75 1401600:85 1747200:92"
@@ -1203,7 +1209,7 @@ on property:persist.sys.rom_stealth.perf_mode=garap
     write /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor interactive
     write /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq 1113600
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/timer_rate 15000
-    write /sys/devices/system/cpu/cpu4/cpufreq/interactive/go_hispeed_load 85
+    write /sys/devices/system/cpu/cpu4/cpufreq/interactive/go_hispeed_load 80
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/hispeed_freq 1747200
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/above_hispeed_delay "15000 1747200:25000 1958400:35000"
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/target_loads "80 1747200:88 1958400:94"
@@ -1212,10 +1218,10 @@ on property:persist.sys.rom_stealth.perf_mode=garap
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/io_is_busy 1
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/ignore_hispeed_on_notif 1
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/fast_ramp_down 1
-    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1401600 4:1401600"
-    write /sys/module/cpu_boost/parameters/input_boost_ms 80
+    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1401600 4:1747200"
+    write /sys/module/cpu_boost/parameters/input_boost_ms 100
     write /sys/module/cpu_boost/parameters/sched_boost_on_input 1
-    write /dev/stune/top-app/schedtune.boost 5
+    write /dev/stune/top-app/schedtune.boost 10
     write /dev/stune/top-app/schedtune.prefer_idle 1
     write /dev/stune/foreground/schedtune.boost 0
     write /dev/stune/foreground/schedtune.prefer_idle 0
@@ -1223,16 +1229,19 @@ on property:persist.sys.rom_stealth.perf_mode=garap
     write /sys/class/kgsl/kgsl-3d0/default_pwrlevel 4
     write /sys/class/kgsl/kgsl-3d0/throttling 1
     write /sys/block/mmcblk0/queue/scheduler deadline
-    write /sys/block/mmcblk0/queue/read_ahead_kb 256
-    write /sys/block/mmcblk0/bdi/read_ahead_kb 256
-    write /proc/sys/vm/swappiness 40
+    write /sys/block/mmcblk0/queue/read_ahead_kb 128
+    write /sys/block/mmcblk0/bdi/read_ahead_kb 128
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/page-cluster 0
     write /proc/sys/vm/vfs_cache_pressure 60
+    write /proc/sys/vm/dirty_ratio 20
+    write /proc/sys/vm/dirty_background_ratio 5
 
 on property:vendor.post_boot.parsed=1 && property:persist.sys.rom_stealth.perf_mode=garap
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 633600
     write /sys/devices/system/cpu/cpu0/cpufreq/interactive/timer_rate 15000
-    write /sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load 80
+    write /sys/devices/system/cpu/cpu0/cpufreq/interactive/go_hispeed_load 75
     write /sys/devices/system/cpu/cpu0/cpufreq/interactive/hispeed_freq 1401600
     write /sys/devices/system/cpu/cpu0/cpufreq/interactive/above_hispeed_delay "15000 1536000:25000"
     write /sys/devices/system/cpu/cpu0/cpufreq/interactive/target_loads "75 1401600:85 1747200:92"
@@ -1244,7 +1253,7 @@ on property:vendor.post_boot.parsed=1 && property:persist.sys.rom_stealth.perf_m
     write /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor interactive
     write /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq 1113600
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/timer_rate 15000
-    write /sys/devices/system/cpu/cpu4/cpufreq/interactive/go_hispeed_load 85
+    write /sys/devices/system/cpu/cpu4/cpufreq/interactive/go_hispeed_load 80
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/hispeed_freq 1747200
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/above_hispeed_delay "15000 1747200:25000 1958400:35000"
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/target_loads "80 1747200:88 1958400:94"
@@ -1253,10 +1262,10 @@ on property:vendor.post_boot.parsed=1 && property:persist.sys.rom_stealth.perf_m
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/io_is_busy 1
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/ignore_hispeed_on_notif 1
     write /sys/devices/system/cpu/cpu4/cpufreq/interactive/fast_ramp_down 1
-    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1401600 4:1401600"
-    write /sys/module/cpu_boost/parameters/input_boost_ms 80
+    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1401600 4:1747200"
+    write /sys/module/cpu_boost/parameters/input_boost_ms 100
     write /sys/module/cpu_boost/parameters/sched_boost_on_input 1
-    write /dev/stune/top-app/schedtune.boost 5
+    write /dev/stune/top-app/schedtune.boost 10
     write /dev/stune/top-app/schedtune.prefer_idle 1
     write /dev/stune/foreground/schedtune.boost 0
     write /dev/stune/foreground/schedtune.prefer_idle 0
@@ -1264,7 +1273,10 @@ on property:vendor.post_boot.parsed=1 && property:persist.sys.rom_stealth.perf_m
     write /sys/class/kgsl/kgsl-3d0/default_pwrlevel 4
     write /sys/class/kgsl/kgsl-3d0/throttling 1
     write /sys/block/mmcblk0/queue/scheduler deadline
-    write /sys/block/mmcblk0/queue/read_ahead_kb 256
-    write /sys/block/mmcblk0/bdi/read_ahead_kb 256
-    write /proc/sys/vm/swappiness 40
+    write /sys/block/mmcblk0/queue/read_ahead_kb 128
+    write /sys/block/mmcblk0/bdi/read_ahead_kb 128
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/page-cluster 0
     write /proc/sys/vm/vfs_cache_pressure 60
+    write /proc/sys/vm/dirty_ratio 20
+    write /proc/sys/vm/dirty_background_ratio 5

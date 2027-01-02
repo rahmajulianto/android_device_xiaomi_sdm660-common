@@ -195,3 +195,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # WFD
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     persist.debug.wfd.enable=1
+
+# LMKD PSI multitasking tuning (4GB RAM + 2GB LZ4 ZRAM)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.lmk.psi_partial_stall_ms=70 \
+    ro.lmk.psi_complete_stall_ms=700 \
+    ro.lmk.swap_free_low_percentage=10
